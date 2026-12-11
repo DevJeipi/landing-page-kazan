@@ -11,10 +11,7 @@ const { label, src, ratio, class: className = '' } = Astro.props;
 
 <figure class={`photo ${className}`} style={ratio ? `aspect-ratio: ${ratio};` : undefined} data-photo-label={label} data-photo-src={src}>
   {src ? (
-    <>
-      <img src={src} alt={label} loading="lazy" />
-      <figcaption class="photo-tag">{label}</figcaption>
-    </>
+    <img src={src} alt={label} loading="lazy" />
   ) : (
     <div class="photo-empty">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">

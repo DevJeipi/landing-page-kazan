@@ -1,15 +1,17 @@
 ---
 const contato = {
-  endereco: 'Campo Bom, RS',
-  email: 'contato@kazan.com.br',
-  telefone: '(51) 0000-0000'
+  endereco: "Campo Bom, RS",
+  email: "contato@kazanind.com.br",
+  telefone: "(51) 0000-0000",
 };
 ---
 
 <section class="section dark" id="contato">
   <div class="container">
     <div class="section-head reveal">
-      <p class="label"><span>06</span>Contato</p>
+      <p class="label">
+        <span>06</span>Contato
+      </p>
       <h2 class="title">Vamos desenvolver sua próxima coleção.</h2>
     </div>
 
@@ -21,7 +23,9 @@ const contato = {
         </div>
         <div>
           <dt class="label">E-mail</dt>
-          <dd><a href={`mailto:${contato.email}`}>{contato.email}</a></dd>
+          <dd>
+            <a href={`mailto:${contato.email}`}>{contato.email}</a>
+          </dd>
         </div>
         <div>
           <dt class="label">Telefone</dt>
@@ -31,16 +35,46 @@ const contato = {
 
       <form class="form reveal" id="contatoForm">
         <div class="form-row">
-          <input type="text" name="nome" placeholder="Nome" aria-label="Nome" required />
-          <input type="text" name="empresa" placeholder="Empresa" aria-label="Empresa" required />
+          <input
+            type="text"
+            name="nome"
+            placeholder="Nome"
+            aria-label="Nome"
+            required
+          />
+          <input
+            type="text"
+            name="empresa"
+            placeholder="Empresa"
+            aria-label="Empresa"
+            required
+          />
         </div>
         <div class="form-row">
-          <input type="email" name="email" placeholder="E-mail" aria-label="E-mail" required />
-          <input type="tel" name="telefone" placeholder="Telefone" aria-label="Telefone" />
+          <input
+            type="email"
+            name="email"
+            placeholder="E-mail"
+            aria-label="E-mail"
+            required
+          />
+          <input
+            type="tel"
+            name="telefone"
+            placeholder="Telefone"
+            aria-label="Telefone"
+          />
         </div>
-        <textarea name="mensagem" rows="3" placeholder="Mensagem" aria-label="Mensagem"></textarea>
+        <textarea
+          name="mensagem"
+          rows="3"
+          placeholder="Mensagem"
+          aria-label="Mensagem"
+        ></textarea>
         <div class="form-footer">
-          <button type="submit" class="btn">Enviar</button>
+          <button type="submit" class="btn">
+            Enviar
+          </button>
           <p class="form-msg" id="formMsg" aria-live="polite"></p>
         </div>
       </form>
@@ -50,18 +84,21 @@ const contato = {
 
 <footer class="footer dark">
   <div class="container footer-inner">
-    <img src="/images/logo-kazan.png" alt="KAZAN" class="footer-logo" />
-    <p>© {new Date().getFullYear()} Kazan Indústria e Comércio Ltda. · Campo Bom, RS</p>
+    <img src="/images/logo-kazan.webp" alt="KAZAN" class="footer-logo" />
+    <p>
+      © {new Date().getFullYear()} Kazan Indústria e Comércio Ltda. · Campo Bom,
+      RS
+    </p>
   </div>
 </footer>
 
 <script>
-  const form = document.getElementById('contatoForm') as HTMLFormElement | null;
-  const msg = document.getElementById('formMsg');
+  const form = document.getElementById("contatoForm") as HTMLFormElement | null;
+  const msg = document.getElementById("formMsg");
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (msg) msg.textContent = 'Mensagem enviada. Retornaremos em breve.';
+    if (msg) msg.textContent = "Mensagem enviada. Retornaremos em breve.";
     form.reset();
   });
 </script>

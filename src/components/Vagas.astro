@@ -13,7 +13,7 @@
  */
 const GOOGLE_SHEETS_CSV_URL = '';
 const EMAIL_RH = 'rh@kazan.com.br';
-const WHATSAPP_RH = '5551999999999';
+const WHATSAPP_RH = '555198144808';
 
 const setoresPadrao = [
   { cargo: 'Costura de Bolsas', setor: 'Produção · Costura', tipo: 'Banco de talentos' },
@@ -95,7 +95,7 @@ const setoresPadrao = [
 
           <div class="apply-actions">
             <button type="submit" class="btn apply-submit">
-              <span>Enviar para o RH</span>
+              <span>Enviar pelo WhatsApp</span>
               <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M1 7h12m0 0L7.5 1.5M13 7l-5.5 5.5" stroke="currentColor" stroke-width="1.3"></path>
               </svg>
@@ -115,6 +115,7 @@ const setoresPadrao = [
   const section = document.getElementById('vagas');
   const sheetsUrl = section?.getAttribute('data-sheets-url') || '';
   const emailRh = section?.getAttribute('data-email-rh') || 'rh@kazan.com.br';
+  const whatsappRh = section?.getAttribute('data-whatsapp-rh') || '555198144808';
   const listEl = document.getElementById('vagasList');
   const titleEl = document.getElementById('selectedVagaTitle');
   const setorEl = document.getElementById('selectedVagaSetor');
@@ -209,15 +210,15 @@ const setoresPadrao = [
     const tel = (document.getElementById('candTel') as HTMLInputElement)?.value || '';
     const exp = (document.getElementById('candExp') as HTMLInputElement)?.value || '';
 
-    const subject = encodeURIComponent(`Candidatura: ${vaga} · ${nome}`);
-    const body = encodeURIComponent(
+    const text = encodeURIComponent(
       `Olá, equipe de RH da Kazan!\n\n` +
-        `Gostaria de me candidatar para a área/vaga: ${vaga}\n\n` +
-        `• Nome: ${nome}\n` +
-        `• Telefone/WhatsApp: ${tel}\n` +
-        `• Experiência: ${exp}\n`
+        `Gostaria de me candidatar para a área/vaga: *${vaga}*\n\n` +
+        `• *Nome:* ${nome}\n` +
+        `• *Telefone/WhatsApp:* ${tel}\n` +
+        `• *Experiência:* ${exp}`
     );
 
-    window.location.href = `mailto:${emailRh}?subject=${subject}&body=${body}`;
+    const whatsappUrl = `https://wa.me/${whatsappRh}?text=${text}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   });
 </script>
