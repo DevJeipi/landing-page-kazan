@@ -2,11 +2,12 @@
 const contato = {
   endereco: "Campo Bom, RS",
   email: "contato@kazanind.com.br",
-  telefone: "(51) 0000-0000",
+  telefone: "(51) 9327-1104",
+  whatsapp: "555193271104",
 };
 ---
 
-<section class="section dark" id="contato">
+<section class="section dark" id="contato" data-whatsapp={contato.whatsapp}>
   <div class="container">
     <div class="section-head reveal">
       <p class="label">
@@ -29,7 +30,9 @@ const contato = {
         </div>
         <div>
           <dt class="label">Telefone</dt>
-          <dd>{contato.telefone}</dd>
+          <dd>
+            <a href="tel:+555193271104">{contato.telefone}</a>
+          </dd>
         </div>
       </dl>
 
@@ -73,7 +76,7 @@ const contato = {
         ></textarea>
         <div class="form-footer">
           <button type="submit" class="btn">
-            Enviar
+            Enviar pelo WhatsApp
           </button>
           <p class="form-msg" id="formMsg" aria-live="polite"></p>
         </div>
@@ -93,12 +96,34 @@ const contato = {
 </footer>
 
 <script>
+  const section = document.getElementById("contato");
+  const whatsappContato = section?.getAttribute("data-whatsapp") || "555193271104";
   const form = document.getElementById("contatoForm") as HTMLFormElement | null;
   const msg = document.getElementById("formMsg");
 
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (msg) msg.textContent = "Mensagem enviada. Retornaremos em breve.";
+    const data = new FormData(form);
+    const nome = String(data.get("nome") || "").trim();
+    const empresa = String(data.get("empresa") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const telefone = String(data.get("telefone") || "").trim();
+    const mensagem = String(data.get("mensagem") || "").trim();
+
+    const lines = [
+      "Olá, equipe Kazan!",
+      "",
+      `• *Nome:* ${nome}`,
+      `• *Empresa:* ${empresa}`,
+      `• *E-mail:* ${email}`,
+    ];
+    if (telefone) lines.push(`• *Telefone:* ${telefone}`);
+    if (mensagem) lines.push(`• *Mensagem:* ${mensagem}`);
+
+    const whatsappUrl = `https://wa.me/${whatsappContato}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    if (msg) msg.textContent = "Abrindo WhatsApp com sua mensagem...";
     form.reset();
   });
 </script>
